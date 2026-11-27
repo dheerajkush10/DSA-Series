@@ -292,6 +292,7 @@ int main(){
 
 }*/
 
+//matrix already initialize...
 /*#include<iostream>
 #include<vector>
 using namespace std;
@@ -344,7 +345,7 @@ int main(){
 
 
 //__________________________
-
+//print required order...
 #include<iostream>
 using namespace std;
 void saydigit(string arr[],int n){

@@ -344,6 +344,68 @@ int main(){
 }
 
 
+// que -say digit??
+//input ->432
+//output->four three two...
+
+
+/*#include<iostream>
+using namespace std;
+
+
+void saydigit(string arr[],int n){
+    // base cAse
+    if(n==0)
+       return;
+    // processing--
+    int digit=n%10;
+    cout<<arr[digit]<<" ";
+    n=n/10;
+    // recursive relation----
+    saydigit(arr,n);
+
+
+}
+
+int main(){
+
+    int n;
+    cout<<"enter number"<<endl;
+    cin>>n;
+    string arr[10]={"zero","one","two","three","four","five","six","seven","eight","nine"};
+    saydigit(arr,n);
+}*/
+
+
+//__________________________
+//print required order...
+#include<iostream>
+using namespace std;
+void saydigit(string arr[],int n){
+    // base cAse
+    if(n==0)
+       return;
+    //processing
+    int digit=n%10;
+    n=n/10;
+    // recursive call
+    saydigit(arr,n);
+  
+    cout<<arr[digit]<<" ";
+
+
+}
+
+int main(){
+
+    int n;
+    cout<<"enter number"<<endl;
+    cin>>n;
+    string arr[10]={"zero","one","two","three","four","five","six","seven","eight","nine"};
+    saydigit(arr,n);
+}
+
+
 
 
 
