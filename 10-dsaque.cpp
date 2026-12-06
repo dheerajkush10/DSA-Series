@@ -158,8 +158,8 @@ int main(){
     saydigit(arr,n);
 }*/
 
-// QUE-Rate in Maze problem-using recursion...(nxn)
-#include<iostream>
+// QUE-Rate in A Maze problem-using recursion...(nxn)
+/*#include<iostream>
 #include<vector>
 using namespace std;
 void helper(vector<vector<int>>&mat,int r,int c,string path,vector<string>&ans,vector<vector<bool>>& visited){
@@ -189,10 +189,53 @@ vector<string> findpath(vector<vector<int>>&mat){//ye mughe que mai diya rahega-
     helper(mat,0,0,path,ans,visited);
     return ans; //r,c
     
-    /*for(string path:ans){
+    
+}           
+
+//internal part
+int main(){
+    vector<vector<int>>mat={{1,0,0,0},{1,1,0,1},{1,1,0,0},{0,1,1,1}};//2d
+    vector<string>ans=findpath(mat);//ans return hokr yanha ayega
+    //#cout<<ans.size();->2
+    for(string path:ans){
         cout<<path<<endl;
-        
-    }*/
+    }
+    return 0;
+
+}*/
+
+// Optimize code ->Rate in a maze ->without using visited matrix ..
+
+#include<iostream>
+#include<vector>
+using namespace std;
+void helper(vector<vector<int>>&mat,int r,int c,string path,vector<string>&ans){
+    int n=mat.size();  
+    //base case
+    if(r<0||c<0||r>=n||c>=n||mat[r][c]==0||mat[r][c]==-1) return;//stop
+    if(r==n-1 && c==n-1){//ans                 //already visit
+        ans.push_back(path);
+        return;
+    }
+    mat[r][c]=-1;//janha janha visit karnge true mark kr denge...(visited)
+    
+    helper(mat,r+1,c,path+"D",ans);//down
+    helper(mat,r-1,c,path+"U",ans);//upper
+    helper(mat,r,c-1,path+"L",ans);//left
+    helper(mat,r,c+1,path+"R",ans);//right
+
+    //backtracking ->sabhi recursive call chalne k badd yani jab r=n-1,c=n-1 hokr return hoga tb backtracking start
+    mat[r][c]=1;//unvisited
+
+}
+vector<string> findpath(vector<vector<int>>&mat){//ye mughe que mai diya rahega->ye string vector hai kyoki
+    int n=mat.size();                             //final ans mughe string mai hi return karna hai
+    vector<string>ans;//final path store karega  
+    string path="";//hr move ka path store kareg,
+    helper(mat,0,0,path,ans);//first call
+    return ans; //r,c
+    
+    
 }           
 
 //internal part
@@ -206,6 +249,7 @@ int main(){
     return 0;
 
 }
+
 
 
 
