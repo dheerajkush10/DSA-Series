@@ -29,7 +29,7 @@ int main(){
 }*/
 
 
-// code studio Add Array...
+// code studio question Add Array...
 /*#include<iostream>
 #include<algorithm>
 #include<vector>
@@ -131,7 +131,7 @@ int main(){
 
 
 //__________________________
-//print required order...
+/*//print required order...
 #include<iostream>
 using namespace std;
 void saydigit(string arr[],int n){
@@ -156,6 +156,55 @@ int main(){
     cin>>n;
     string arr[10]={"zero","one","two","three","four","five","six","seven","eight","nine"};
     saydigit(arr,n);
+}*/
+
+// QUE-Rate in Maze problem-using recursion...(nxn)
+#include<iostream>
+#include<vector>
+using namespace std;
+void helper(vector<vector<int>>&mat,int r,int c,string path,vector<string>&ans,vector<vector<bool>>& visited){
+    int n=mat.size();  
+    //base case
+    if(r<0||c<0||r>=n||c>=n||mat[r][c]==0||visited[r][c]==true) return;//stop
+    if(r==n-1 && c==n-1){//ans                 //already visit
+        ans.push_back(path);
+        return;
+    }
+    visited[r][c]=true;//janha janha visit karnge true mark kr denge...
+    
+    helper(mat,r+1,c,path+"D",ans,visited);//down
+    helper(mat,r-1,c,path+"U",ans,visited);//upper
+    helper(mat,r,c-1,path+"L",ans,visited);//left
+    helper(mat,r,c+1,path+"R",ans,visited);//right
+
+    //backtracking ->sabhi recursive call chalne k badd yani jab r=n-1,c=n-1 hokr return hoga tb backtracking start
+    visited[r][c]=false;
+
+}
+vector<string> findpath(vector<vector<int>>&mat){//ye mughe que mai diya rahega->ye string vector hai kyoki
+    int n=mat.size();                             //final ans mughe string mai hi return karna hai
+    vector<string>ans;//final path store karega  
+    string path="";//hr move ka path store kareg,
+    vector<vector<bool>> visited(n, vector<bool>(n, false));//copy of mat
+    helper(mat,0,0,path,ans,visited);
+    return ans; //r,c
+    
+    /*for(string path:ans){
+        cout<<path<<endl;
+        
+    }*/
+}           
+
+//internal part
+int main(){
+    vector<vector<int>>mat={{1,0,0,0},{1,1,0,1},{1,1,0,0},{0,1,1,1}};//2d
+    vector<string>ans=findpath(mat);//ans return hokr yanha ayega
+    //#cout<<ans.size();->2
+    for(string path:ans){
+        cout<<path<<endl;
+    }
+    return 0;
+
 }
 
 
