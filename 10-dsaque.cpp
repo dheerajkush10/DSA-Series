@@ -206,7 +206,7 @@ int main(){
 
 // Optimize code ->Rate in a maze ->without using visited matrix ..
 
-#include<iostream>
+/*#include<iostream>
 #include<vector>
 using namespace std;
 void helper(vector<vector<int>>&mat,int r,int c,string path,vector<string>&ans){
@@ -248,6 +248,29 @@ int main(){
     }
     return 0;
 
+}*/
+
+// Return max product of two number of given array?
+// brure force approach---
+#include<iostream>
+using namespace std;
+int maxprod(int arr[],int size){
+    int max_prod=1;
+    for(int i=0;i<size;i++){
+        for(int j=i+1;j<size;j++){
+            int cmp=arr[i]*arr[j];
+            if(max_prod<cmp){
+                 max_prod=cmp;
+            }
+        }
+       
+    }
+    return max_prod;
+}
+int main(){
+    int arr[6]={1,2,3,4,5,6};
+    int ans=maxprod(arr,6);
+    cout<<ans;
 }
 
 
