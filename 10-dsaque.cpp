@@ -290,7 +290,7 @@ int main(){
     cout<<ans;
 }*/
 
-// otimize aproach--- O(n)
+/*// otimize aproach--- O(n)
 #include<iostream>
 using namespace std;
 #include<climits>
@@ -330,8 +330,33 @@ int main(){
     cout<<maxprod(arr,size);
     return 0;
 
-}
+}*/
 
+// ************* Binary & fast Exponetiation---
+//QUE-find a^b ..Time complexity-O(log2 b)
+// using recursion---
+
+#include<iostream>
+using namespace std;
+int findPower(int a,int b){
+    //base case
+    if(b==0){
+        return 1;
+    }
+    int half=findPower(a,b/2);
+    int res=half*half;//if b is even
+    if(b%2!=0){ // if b is odd
+        res=res*a;
+    }
+    return res;
+}
+int main(){
+    int a=3;
+    int b=5;
+    int ans=findPower(a,b);
+    cout<<ans;
+    return 0;
+}
 
 
 
