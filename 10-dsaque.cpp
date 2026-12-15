@@ -250,7 +250,7 @@ int main(){
 
 }*/
 
-// Return max product of two number of given array?
+/*// Return max product of two number of given array?
 // brure force approach---
 #include<iostream>
 using namespace std;
@@ -271,6 +271,65 @@ int main(){
     int arr[6]={1,2,3,4,5,6};
     int ans=maxprod(arr,6);
     cout<<ans;
+}*/
+
+/*// Optimal aproach---0(nlogn)
+#include<iostream>
+using namespace std;
+#include<algorithm>
+int maxprod(int arr[],int size){
+    //sort(arr.begin(),arr.end());
+    sort(arr,arr+size);//O(nlogn)
+    int st_prod=arr[0]*arr[1];
+    int end_prod=arr[size-2]*arr[size-1];
+    return max(st_prod,end_prod);
+}
+int main(){
+    int arr[6]={5,-30,-10,-20,2,1};
+    int ans=maxprod(arr,6);
+    cout<<ans;
+}*/
+
+// otimize aproach--- O(n)
+#include<iostream>
+using namespace std;
+#include<climits>
+int maxprod(int arr[],int n){
+    // finding two max value,and two max value within array..
+    int max1=INT_MIN;
+    int max2=INT_MIN;
+    int min1=INT_MAX;
+    int min2=INT_MAX;
+    for(int i=0;i<n;i++){
+        int x=arr[i];
+        if(x>max1){
+            max2=max1;
+            max1=x;
+        }
+        else if(x>max2){
+            max2=x;
+        }
+        if(x<min1){
+            min2=min1;
+            min1=x;
+        }
+        else if(x<min2){
+            min2=x;
+
+        }
+        
+    }
+    // max1 ,max2 and min1,min2 find ho gaye,
+    int max_prod=max1*max2;
+    int min_prod=min1*min2;
+    return max(max_prod,min_prod);
+}
+int main(){
+    int arr[]={5,6,4,-30,10,-20,2};
+    int size=sizeof(arr)/sizeof(arr[0]);
+    cout<<maxprod(arr,size);
+    return 0;
+
 }
 
 
