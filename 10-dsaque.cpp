@@ -336,7 +336,7 @@ int main(){
 //QUE-find a^b ..Time complexity-O(log2 b)
 // using recursion---
 
-#include<iostream>
+/*#include<iostream>
 using namespace std;
 int findPower(int a,int b){
     //base case
@@ -356,6 +356,48 @@ int main(){
     int ans=findPower(a,b);
     cout<<ans;
     return 0;
+}*/
+
+
+//......((((((((((((((((()))))))))))))))))............
+//You are given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
+#include<iostream>
+#include<vector>
+#include<algorithm>
+using namespace std;
+
+void twoSum(vector<int>& nums, int target) {
+    vector<int>ans;
+    //better aproach->0(nlogn)
+    sort(nums.begin(),nums.end());
+    int st=0;
+    int end=nums.size()-1;
+    while(st<end){
+        int sum=nums[st]+nums[end];
+        if(sum>target){
+            end--;
+        }
+        else if(sum<target){
+            st++;
+        }
+        else{//if sum==target ho jaye...
+            ans.push_back(st);
+            ans.push_back(end);
+            break;
+        }
+    }
+    for(int i=0;i<ans.size();i++){
+        cout<<ans[i]<<" ";
+    }
+    
+    
+}
+int main(){
+   vector<int>nums={2,7,11,15};
+   int target=9;
+   twoSum(nums,target);
+
+
 }
 
 
